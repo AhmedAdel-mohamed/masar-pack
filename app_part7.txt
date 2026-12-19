@@ -1,0 +1,76 @@
+k', function(e){
+  var t = e.target.closest('[data-act]');
+  if(!t){ if(e.target.id==='sheet') closeSheet(); return; }
+  var act = t.getAttribute('data-act');
+  if(act==='back'){ if(history.length>1) history.back(); else go('#/home'); }
+  else if(act==='settings') settingsSheet();
+  else if(act==='search'){ go('#/search'); setTimeout(function(){ var s=document.getElementById('sq'); if(s) s.focus(); },60); }
+  else if(act==='close') closeSheet();
+  else if(act==='theme'){ state.theme = state.theme==='light'?'dark':'light'; save(); applyPrefs(); t.classList.toggle('on'); }
+  else if(act==='fs'){ var d = +t.getAttribute('data-d'); state.fs = Math.min(24, Math.max(14, state.fs + d)); save(); applyPrefs(); settingsSheet(); }
+  else if(act==='toggle'){ var id = t.getAttribute('data-id'); if(state.done[id]) delete state.done[id]; else state.done[id]=true; save(); render(true); }
+  else if(act==='quiz'){ state.quiz[t.getAttribute('data-key')] = +t.getAttribute('data-opt'); save(); render(true); }
+  else if(act==='copy'){ var pre = t.parentNode.querySelector('code'); if(pre) copyText(pre.textContent, t); }
+  else if(act==='say'){ say(t.getAttribute('data-txt')); }
+  else if(act==='pgroup'){ go('#/phrases/'+t.getAttribute('data-id')); }
+  else if(act==='refreshnews'){ fetchNews(false); }
+  else if(act==='update'){ closeSheet(); checkUpdate(); }
+  else if(act==='importpack'){ importPackFile(); }
+  else if(act==='export'){ exportSheet(); }
+  else if(act==='copyexp'){ var ta = document.getElementById('expt'); if(ta) copyText(ta.value, t); }
+  else if(act==='import'){ importSheet(); }
+  else if(act==='doimport'){
+    var v = document.getElementById('impt').value;
+    try{ var o = JSON.parse(v); state.done = o.done||{}; state.quiz = o.quiz||{}; state.last = o.last||null; save(); closeSheet(); render(); toast('اتسترجع تقدّمك'); }
+    catch(err){ toast('النص مش صالح'); }
+  }
+  else if(act==='reset'){
+    openSheet('<h3>مسح كل التقدّم؟</h3><p class="muted">هتمسح علامات الدروس وإجابات الأسئلة. المحتوى نفسه مش هيتأثر.</p>'+
+      '<div class="row" style="gap:8px"><button class="btn primary grow" data-act="doreset">امسح</button>'+
+      '<button class="btn ghost grow" data-act="close">إلغاء</button></div>');
+  }
+  else if(act==='doreset'){ state.done={}; state.quiz={}; state.last=null; save(); closeSheet(); render(); toast('اتمسح التقدّم'); }
+});
+function searchHtml(q){
+  q = q||'';
+  if(!q) return '<div class="empty">اكتب أي كلمة: LINQ، index، async، standup…</div>';
+  var nq = norm(q), res = [];
+  LESSONS.forEach(function(l){
+    var txt = l.t+' '+l.te+' '+(l.key||[]).join(' ');
+    l.blocks.forEach(function(b){
+      if(typeof b.x==='string') txt += ' '+b.x;
+      if(Array.isArray(b.x)) txt += ' '+b.x.join(' ');
+      if(b.head) txt += ' '+b.head.join(' ');
+      if(b.rows) b.rows.forEach(function(r){ txt += ' '+r.join(' '); });
+    });
+    if(norm(txt).indexOf(nq)>=0) res.push({href:'#/lesson/'+l.id, badge:l.sec.title, title:l.t, sub:l.te});
+  });
+  DATA.glossary.forEach(function(g){
+    if(norm(g.en+' '+g.ar+' '+g.def+' '+g.say).indexOf(nq)>=0)
+      res.push({href:'#/glossary?q='+encodeURIComponent(g.en), badge:'قاموس', title:g.en+'، '+g.ar, sub:g.def});
+  });
+  DATA.phrases.forEach(function(p){
+    if(norm(p.en+' '+p.ar+' '+p.say).indexOf(nq)>=0)
+      res.push({href:'#/phrases', badge:'إنجليزي الشغل', title:p.en, sub:p.ar});
+  });
+  var out = '<div class="muted" style="margin-bottom:10px">'+res.length+' نتيجة</div>';
+  if(!res.length) out += '<div class="empty">مفيش نتايج. جرّب كلمة أقصر.</div>';
+  res.slice(0,60).forEach(function(r){
+    out += '<a class="item" href="'+r.href+'"><div class="t"><b>'+esc(r.title)+'</b><span>'+esc(r.sub||'')+'</span></div>'+
+      '<span class="badge">'+esc(r.badge)+'</span></a>';
+  });
+  return out;
+}
+window.addEventListener('online', function(){ toast('النت رجع'); fetchNews(true); });
+applyPrefs();
+render();
+if(navigator.onLine){
+  var last = state.newsCache && state.newsCache.at ? state.newsCache.at : 0;
+  if(Date.now() - last > 6*3600*1000) setTimeout(function(){ fetchNews(true); }, 1500);
+}
+try{ autoCheckUpdate(); }catch(e){}
+
+})();
+</script>
+</body>
+</html>
