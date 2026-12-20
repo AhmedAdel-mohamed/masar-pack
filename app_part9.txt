@@ -2,6 +2,27 @@
 <script>/* باك إند من الصفر، offline study app */
 (function(){
 "use strict";
+/* PWA: التطبيق بيبني المستند من جديد بـ document.write، فلازم نضيف
+   لينك المانيفست والأيقونات هنا عشان يفضل موجود في المستند النهائي. */
+(function(){
+  var head = document.head || document.getElementsByTagName('head')[0];
+  if(!head) return;
+  function add(tag, attrs){
+    var el = document.createElement(tag);
+    for(var k in attrs) el.setAttribute(k, attrs[k]);
+    head.appendChild(el);
+  }
+  if(!document.querySelector('link[rel="manifest"]')) add('link', {rel:'manifest', href:'site.webmanifest'});
+  if(!document.querySelector('link[rel="apple-touch-icon"]')) add('link', {rel:'apple-touch-icon', sizes:'180x180', href:'apple-touch-icon-180.png'});
+  if(!document.querySelector('link[rel="icon"]')) {
+    add('link', {rel:'icon', href:'favicon.ico', sizes:'any'});
+    add('link', {rel:'icon', type:'image/png', sizes:'32x32', href:'favicon-32.png'});
+    add('link', {rel:'icon', type:'image/png', sizes:'16x16', href:'favicon-16.png'});
+  }
+  add('meta', {name:'apple-mobile-web-app-capable', content:'yes'});
+  add('meta', {name:'apple-mobile-web-app-title', content:'مسار'});
+  add('meta', {name:'apple-mobile-web-app-status-bar-style', content:'black-translucent'});
+})();
 var DATA = JSON.parse(document.getElementById('content').textContent);
 var SKEY = 'ahmed.backend.study.v1';
 var PKEY = 'ahmed.backend.pack.v1';
