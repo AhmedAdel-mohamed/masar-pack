@@ -1,9 +1,10 @@
 /* مسار — service worker: يخلّي التطبيق يفتح من غير نت.
    لو نزلت نسخة جديدة من ملفات التطبيق، غيّر الرقم في SHELL_CACHE عشان الكاش القديم يتمسح. */
-var SHELL_CACHE = 'masar-shell-v6';
+var SHELL_CACHE = 'masar-shell-v7';
 var PACK_HOST = 'raw.githubusercontent.com';
 var PARTS = 9;
-var SHELL = ['./', './index.html'];
+var SHELL = ['./', './index.html', './site.webmanifest', './icon-192.png', './icon-512.png',
+             './apple-touch-icon-180.png', './favicon.ico', './favicon-32.png', './favicon-16.png'];
 for (var i = 1; i <= PARTS; i++) SHELL.push('./app_part' + i + '.txt');
 
 self.addEventListener('install', function (e) {
