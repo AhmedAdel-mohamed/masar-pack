@@ -1,53 +1,53 @@
-<!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0d1014">
-<title>مسار — باك إند من الصفر</title>
-<style>
+
+ 
+ 
+ 
+ 
+ 
+ مسار — باك إند من الصفر 
+ 
 html,body{margin:0;height:100%;background:#0d1014;color:#e8ecf1;
 font-family:"Noto Naskh Arabic","Segoe UI",Tahoma,system-ui,sans-serif}
 #boot{display:flex;align-items:center;justify-content:center;height:100%;font-size:1.05em;padding:24px;text-align:center;line-height:1.9}
 #boot a{color:#e0b341}
-</style>
-</head>
-<body>
-<script>
+ 
+ 
+ 
+ 
 /* service worker: التطبيق يفتح من غير نت بعد أول تحميل */
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js').then(function (reg) {
-    setTimeout(function () { try { reg.update(); } catch (e) {} }, 4000);
-  }).catch(function () {});
+ navigator.serviceWorker.register('sw.js').then(function (reg) {
+ setTimeout(function () { try { reg.update(); } catch (e) {} }, 4000);
+ }).catch(function () {});
 }
-</script>
-<div id="boot">بيحمّل التطبيق…</div>
-<script>
+ 
+ بيحمّل التطبيق… 
+ 
 (function(){
-  var PARTS = 8, DIR = 'app_part', got = [];
-  var msg = document.getElementById('boot');
-  function loadOne(i){
-    return fetch(DIR + i + '.txt', {cache:'no-store'}).then(function(r){
-      if(!r.ok) throw new Error('HTTP ' + r.status + ' على الجزء ' + i);
-      return r.text();
-    });
-  }
-  var jobs = [];
-  for(var i = 1; i <= PARTS; i++) jobs.push(loadOne(i));
-  Promise.all(jobs).then(function(txt){
-    // جيت هَب بيضيف سطر جديد في آخر كل ملف، فبنشيل واحد من كل جزء ما عدا الأخير
-    for(var k = 0; k < txt.length - 1; k++){
-      if(txt[k].charAt(txt[k].length - 1) === '\n') txt[k] = txt[k].slice(0, -1);
-    }
-    var html = txt.join('');
-    document.open();
-    document.write(html);
-    document.close();
-  }).catch(function(e){
-    msg.innerHTML = 'مقدرتش أحمّل التطبيق: ' + e.message +
-      '<br><a href="" onclick="location.reload();return false;">جرّب تاني</a>';
-  });
+ var PARTS = 9, DIR = 'app_part', got = [];
+ var msg = document.getElementById('boot');
+ function loadOne(i){
+ return fetch(DIR + i + '.txt', {cache:'no-store'}).then(function(r){
+ if(!r.ok) throw new Error('HTTP ' + r.status + ' على الجزء ' + i);
+ return r.text();
+ });
+ }
+ var jobs = [];
+ for(var i = 1; i <= PARTS; i++) jobs.push(loadOne(i));
+ Promise.all(jobs).then(function(txt){
+ // جيت هَب بيضيف سطر جديد في آخر كل ملف، فبنشيل واحد من كل جزء ما عدا الأخير
+ for(var k = 0; k < txt.length - 1; k++){
+ if(txt[k].charAt(txt[k].length - 1) === '\n') txt[k] = txt[k].slice(0, -1);
+ }
+ var html = txt.join('');
+ document.open();
+ document.write(html);
+ document.close();
+ }).catch(function(e){
+ msg.innerHTML = 'مقدرتش أحمّل التطبيق: ' + e.message +
+ ' جرّب تاني ';
+ });
 })();
-</script>
-</body>
-</html>
+ 
+ 
+ 
