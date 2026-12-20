@@ -186,7 +186,7 @@ function viewLesson(id){
   var dn = !!state.done[l.id];
   var h = topBar(l.sec.title, {back:true});
   h += '<div class="lesson-h"><div class="k">'+esc(l.sec.title)+' · درس '+(idx+1)+' من '+TOTAL+'</div>'+
-    '<h1>'+esc(l.t)+'</h1><div class="muted">'+esc(l.te)+' · '+l.min+' دقيقة قراية'+
+    '<h1>'+esc(l.t)+'</h1><div class="muted"><span dir="ltr" style="unicode-bidi:isolate">'+esc(l.te)+'</span> · <span>'+l.min+' دقيقة قراية</span>'+
     (l.tag?' · <span class="badge acc">'+esc(l.tag)+'</span>':'')+'</div></div>';
   if(l.goal) h += '<div class="goal"><b>الدرس ده هيخليك</b><div>'+inline(l.goal)+'</div></div>';
   h += renderBlocks(l.blocks);
