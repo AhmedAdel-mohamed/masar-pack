@@ -1,8 +1,8 @@
 /* مسار — service worker: يخلّي التطبيق يفتح من غير نت.
    لو نزلت نسخة جديدة من ملفات التطبيق، غيّر الرقم في SHELL_CACHE عشان الكاش القديم يتمسح. */
-var SHELL_CACHE = 'masar-shell-v1';
+var SHELL_CACHE = 'masar-shell-v2';
 var PACK_HOST = 'raw.githubusercontent.com';
-var PARTS = 7;
+var PARTS = 8;
 var SHELL = ['./', './index.html'];
 for (var i = 1; i <= PARTS; i++) SHELL.push('./app_part' + i + '.txt');
 
