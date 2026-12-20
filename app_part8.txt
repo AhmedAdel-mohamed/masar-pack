@@ -1,4 +1,29 @@
-tate.newsCache.at ? new Date(state.newsCache.at) : null;
+     return out;
+    }catch(e){ return []; }
+  }
+  function save(items){
+    if(!items || !items.length) return false;
+    state.newsCache = {at: Date.now(), items: items};
+    save(); render(true); return true;
+  }
+  fetch(FEEDS[0], {cache:'no-store'})
+    .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+    .then(function(j){
+      var items = (j.items||[]).map(function(it){
+        return {t:it.title, d:(it.pubDate||'').slice(0,10).replace(/ /g,'-'), u:it.link, s:''};
+      });
+      if(!save(items)) throw new Error('empty');
+    })
+    .catch(function(){
+      fetch(FEEDS[1], {cache:'no-store'})
+        .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.text(); })
+        .then(function(txt){ if(!save(parseRss(txt))) toast('مقدرتش أجيب أخبار جديدة'); })
+        .catch(function(){ if(!silent) toast('مقدرتش أجيب الأخبار، شغال على النسخة المحفوظة'); });
+    });
+}
+function viewNews(){
+  var items = newsItems();
+  var at = state.newsCache && state.newsCache.at ? new Date(state.newsCache.at) : null;
   var h = topBar('أخبار \u2066C#\u2069 و \u2066.NET\u2069');
   h += '<div class="card tight"><div class="row between"><div class="grow"><b>من مدونة .NET الرسمية</b>'+
     '<div class="muted">'+(at ? 'آخر تحديث: '+at.toLocaleDateString('ar-EG')+' '+at.toTimeString().slice(0,5) : 'النسخة المدمجة: '+DATA.newsDate)+
