@@ -1,4 +1,7 @@
-لنسخة المدمجة: '+DATA.newsDate)+
+tate.newsCache.at ? new Date(state.newsCache.at) : null;
+  var h = topBar('أخبار \u2066C#\u2069 و \u2066.NET\u2069');
+  h += '<div class="card tight"><div class="row between"><div class="grow"><b>من مدونة .NET الرسمية</b>'+
+    '<div class="muted">'+(at ? 'آخر تحديث: '+at.toLocaleDateString('ar-EG')+' '+at.toTimeString().slice(0,5) : 'النسخة المدمجة: '+DATA.newsDate)+
     '</div></div><button class="btn" data-act="refreshnews">تحديث</button></div>'+
     (navigator.onLine? '' : '<div class="muted" style="margin-top:8px;color:var(--acc)">مفيش نت، الأخبار المحفوظة بس</div>')+'</div>';
   h += '<div class="muted" style="margin:10px 0">الأخبار دي مش دروس. لو إصدار جديد نزل، فيه درس عنه في مسار التعلم تحت قسم «الجديد في C# و .NET».</div>';
