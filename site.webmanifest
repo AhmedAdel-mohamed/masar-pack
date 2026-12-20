@@ -1,0 +1,33 @@
+{
+  "name": "مسار",
+  "short_name": "مسار",
+  "description": "مسار التعلم: باك إند، EF Core، وFlutter — دروس عربية بكود كامل وشغال بدون نت.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/masar-pack/",
+  "scope": "/masar-pack/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d1014",
+  "theme_color": "#0d1014",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
