@@ -13,6 +13,14 @@ font-family:"Noto Naskh Arabic","Segoe UI",Tahoma,system-ui,sans-serif}
 </style>
 </head>
 <body>
+<script>
+/* service worker: التطبيق يفتح من غير نت بعد أول تحميل */
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').then(function (reg) {
+    setTimeout(function () { try { reg.update(); } catch (e) {} }, 4000);
+  }).catch(function () {});
+}
+</script>
 <div id="boot">بيحمّل التطبيق…</div>
 <script>
 (function(){
