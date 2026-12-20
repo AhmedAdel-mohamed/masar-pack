@@ -1,0 +1,284 @@
+لنسخة المدمجة: '+DATA.newsDate)+
+    '</div></div><button class="btn" data-act="refreshnews">تحديث</button></div>'+
+    (navigator.onLine? '' : '<div class="muted" style="margin-top:8px;color:var(--acc)">مفيش نت، الأخبار المحفوظة بس</div>')+'</div>';
+  h += '<div class="muted" style="margin:10px 0">الأخبار دي مش دروس. لو إصدار جديد نزل، فيه درس عنه في مسار التعلم تحت قسم «الجديد في C# و .NET».</div>';
+  items.forEach(function(n){
+    h += '<a class="card" href="'+esc(n.u)+'" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit">'+
+      '<div class="row between" style="align-items:flex-start;gap:8px"><div class="grow">'+
+      '<div class="muted" style="font-size:.78em">'+esc(n.d)+(n.tag?' · '+esc(n.tag):'')+'</div>'+
+      '<div style="font-weight:600;margin:2px 0 4px;direction:ltr;text-align:left;unicode-bidi:isolate">'+esc(n.t)+'</div>'+
+      (n.s?'<div class="muted" style="font-size:.88em">'+esc(n.s)+'</div>':'<div class="muted" style="font-size:.85em">افتح الخبر للتفاصيل</div>')+
+      '</div><span class="chev">↗</span></div></a>';
+  });
+  h += '<div class="card tight" style="margin-top:12px"><div class="muted" style="font-size:.82em">المصدر: devblogs.microsoft.com/dotnet، مدونة فريق .NET. الأخبار بتتجيب لوحدها لما يكون فيه نت.</div></div>';
+  return h + navBar('news');
+}
+
+function viewProgress(){
+  var done = Object.keys(state.done).filter(function(k){ return state.done[k]; }).length;
+  var p = pct(done,TOTAL), answered = Object.keys(state.quiz).length;
+  var h = topBar('تقدّمي');
+  h += '<div class="card"><div class="row"><div class="ring" style="--p:'+p+';width:78px;height:78px"><span>'+p+'%</span></div>'+
+    '<div class="grow"><h2 style="margin:0">'+done+' من '+TOTAL+'</h2><div class="muted">درس خلصته · '+answered+' سؤال جاوبته</div></div></div></div>';
+  SECTIONS.forEach(function(s){
+    var d = doneCount(s);
+    h += '<div class="card tight"><div class="row between"><div class="grow"><b>'+s.icon+' '+esc(s.title)+'</b></div>'+
+      '<span class="badge" dir="ltr">'+d+'/'+s.lessons.length+'</span></div>'+
+      '<div class="bar" style="margin-top:9px"><i style="width:'+pct(d,s.lessons.length)+'%"></i></div></div>';
+  });
+  h += '<div class="card"><h3>نسخة احتياطية من تقدّمك</h3><p class="muted">تقدّمك محفوظ على الموبايل ده بس. لو غيّرت الموبايل، انسخ النص ده واحفظه.</p>'+
+    '<button class="btn wide" data-act="export">اعرض تقدّمي كنص</button><div style="height:8px"></div>'+
+    '<button class="btn wide ghost" data-act="import">استرجع تقدّم من نص</button></div>';
+  h += '<div class="card"><button class="btn wide ghost" data-act="reset">مسح كل التقدّم</button></div>';
+  return h + navBar('progress');
+}
+function viewSearch(q){
+  sq = q||'';
+  return topBar('بحث في كل حاجة', {back:true}) +
+    '<input class="search" id="sq" placeholder="دوّر على درس أو مصطلح أو جملة…" value="'+esc(sq)+'" autocomplete="off">'+
+    '<div id="sres">'+searchHtml(sq)+'</div>' + navBar('');
+}
+function openSheet(html){ document.getElementById('sheetBody').innerHTML = html; document.getElementById('sheet').classList.add('open'); }
+function closeSheet(){ document.getElementById('sheet').classList.remove('open'); }
+function settingsSheet(){
+  openSheet('<h3>الإعدادات</h3>'+
+    '<div class="field"><div class="lbl">الوضع الليلي<small>مريح للعين في المذاكرة</small></div>'+
+      '<div class="sw'+(state.theme!=='light'?' on':'')+'" data-act="theme"><i></i></div></div>'+
+    '<div class="field"><div class="lbl">حجم الخط</div><div class="row" style="gap:8px">'+
+      '<button class="btn" data-act="fs" data-d="-1">أ−</button><span class="badge">'+state.fs+'px</span>'+
+      '<button class="btn" data-act="fs" data-d="1">أ+</button></div></div>'+
+    '<div class="field"><div class="lbl">تحديث المحتوى<small>نسخة المحتوى: '+esc(DATA.version)+' · آخر فحص: '+(state.packCheck?esc(new Date(state.packCheck).toLocaleDateString('ar-EG')):'لسه')+'</small></div>'+
+      '<button class="btn" data-act="update">تحقّق</button></div>'+
+    '<div style="padding:10px 0"><input class="search" id="upurl" placeholder="لينك ملف التحديث (JSON)" value="'+esc(state.up||PACK_URL)+'">'+
+      '<div class="muted" style="font-size:.82em">التطبيق بيشيّك لوحده كل ما تفتحه (مرة كل 6 ساعات) ويحدّث الدروس من غير ما يمسح تقدّمك. لو حبيت تغيّر المصدر، اكتب لينك تاني فوق.</div></div>'+
+    '<button class="btn wide" data-act="importpack">استورد ملف تحديث من الموبايل</button>'+
+    '<div style="height:10px"></div><button class="btn wide ghost" data-act="close">قفل</button>'+
+    '<div style="margin-top:14px;padding-top:10px;border-top:1px solid var(--line)">'+
+      '<div class="lbl" style="font-weight:700;margin-bottom:4px">المصادر والترخيص</div>'+
+      '<div class="muted" style="font-size:.8em;line-height:1.7">دروس قسم «إنجليزي للمطورين» مبنية على منهج freeCodeCamp للغة الإنجليزية للمطورين '
+      +'(A2 English for Developers و B1 English for Developers): النص الإنجليزي للحوارات من freeCodeCamp، '
+      +'والترجمة العربية والشرح والقواعد والأسئلة من إعداد التطبيق. '+
+      '<a href="https://github.com/freeCodeCamp/freeCodeCamp" target="_blank" rel="noopener">freeCodeCamp/freeCodeCamp</a> · BSD 3-Clause · Copyright (c) 2014, freeCodeCamp.</div>'+
+      '<details style="margin-top:8px"><summary class="muted" style="font-size:.8em;cursor:pointer">نص الترخيص كامل</summary>'+
+      '<pre style="white-space:pre-wrap;direction:ltr;text-align:left;font-size:.72em;line-height:1.6;margin-top:8px">BSD 3-Clause License\n\nCopyright (c) 2014, freeCodeCamp.\nAll rights reserved.\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are met:\n\n- Redistributions of source code must retain the above copyright notice, this\n  list of conditions and the following disclaimer.\n\n- Redistributions in binary form must reproduce the above copyright notice,\n  this list of conditions and the following disclaimer in the documentation\n  and/or other materials provided with the distribution.\n\n- Neither the name of the copyright holder nor the names of its\n  contributors may be used to endorse or promote products derived from\n  this software without specific prior written permission.\n\nTHIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"\nAND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE\nIMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE\nDISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE\nFOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL\nDAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR\nSERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER\nCAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,\nOR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE\nOF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre></details></div>'+
+    '<p class="muted" style="font-size:.78em;margin-top:14px;text-align:center">باك إند من الصفر · C# 12 و .NET 8+ · شغال أوفلاين</p>');
+}
+function mergePack(p){
+  if(!p || !p.sections || !p.version) throw new Error('الملف مش صالح');
+  if(vnum(p.version) <= vnum(DATA.version)){ toast('إنت على آخر نسخة'); return false; }
+  store.set(PKEY, JSON.stringify(p));
+  DATA.version = p.version; DATA.sections = p.sections;
+  if(p.glossary) DATA.glossary = p.glossary;
+  if(p.phrases) DATA.phrases = p.phrases;
+  if(p.phraseGroups) DATA.phraseGroups = p.phraseGroups;
+  rebuild(); toast('اتحدّث المحتوى لنسخة '+p.version); render(); return true;
+}
+function packUrl(){ return state.up || PACK_URL; }
+function getText(u){
+  return fetch(u, {cache:'no-store'})
+    .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.text(); })
+    .catch(function(){
+      return fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(u), {cache:'no-store'})
+        .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.text(); });
+    });
+}
+/* الباك متقسم أجزاء على جيت هَب: بنقرا البيان وبعدين نجمع الأجزاء.
+   جيت هَب بيضيف سطر جديد في آخر كل ملف، فبنشيل واحد بس من آخر كل جزء. */
+function fetchPack(url){
+  var base = url.replace(/[^/]*$/, '');
+  return getText(url).then(function(t){
+    var man = JSON.parse(t);
+    if(!man || !man.parts) throw new Error('بيان الباك مش صالح');
+    var jobs = [];
+    for(var i=1;i<=man.parts;i++){
+      jobs.push(getText(base + 'chunk' + (i<10?'0'+i:i) + '.txt'));
+    }
+    return Promise.all(jobs);
+  }).then(function(parts){
+    var joined = parts.map(function(p){ return p.charAt(p.length-1)==='\n' ? p.slice(0,-1) : p; }).join('');
+    return JSON.parse(joined);
+  });
+}
+function checkUpdate(silent){
+  var url = packUrl();
+  if(!url){ if(!silent) toast('مفيش لينك تحديث متظبط'); return; }
+  if(!navigator.onLine){ if(!silent) toast('مفيش نت، جرّب لما يكون فيه'); return; }
+  if(!silent) toast('بيدوّر على تحديث…');
+  fetchPack(url)
+    .then(function(p){ state.packCheck = Date.now(); save(); mergePack(p); })
+    .catch(function(e){ if(!silent) toast('مقدرتش أجيب التحديث: '+e.message); });
+}
+function autoCheckUpdate(){
+  var url = packUrl(); if(!url) return;
+  var last = state.packCheck || 0;
+  if(Date.now() - last < 6*60*60*1000) return;   // مرة كل 6 ساعات
+  if(!navigator.onLine) return;
+  setTimeout(function(){ checkUpdate(true); }, 1500);
+}
+function importPackFile(){
+  var inp = document.createElement('input'); inp.type='file'; inp.accept='.json,application/json';
+  inp.onchange = function(){
+    var f = inp.files[0]; if(!f) return;
+    var r = new FileReader();
+    r.onload = function(){ try{ mergePack(JSON.parse(r.result)); }catch(e){ toast('الملف مش صالح'); } };
+    r.readAsText(f);
+  };
+  inp.click();
+}
+function say(text){
+  if(!('speechSynthesis' in window)){ toast('النطق مش مدعوم على المتصفح ده'); return; }
+  try{
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang='en-US'; u.rate=0.85;
+    var vs = speechSynthesis.getVoices().filter(function(v){ return /^en/i.test(v.lang); });
+    if(vs.length) u.voice = vs[0];
+    speechSynthesis.speak(u);
+  }catch(e){ toast('النطق مش شغال على الجهاز ده'); }
+}
+function copyText(txt, btn){
+  var done = function(){ if(btn){ btn.textContent='اتنسخ ✓'; setTimeout(function(){ btn.textContent='نسخ'; },1500); } };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done, function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta = document.createElement('textarea'); ta.value = txt; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); done(); }catch(e){ toast('مقدرتش أنسخ، علّم بالإيد'); }
+    document.body.removeChild(ta);
+  }
+}
+function exportSheet(){
+  var payload = JSON.stringify({done:state.done, quiz:state.quiz, last:state.last});
+  openSheet('<h3>تقدّمي كنص</h3><p class="muted">انسخ النص ده واحفظه في أي حاجة، وارجعه على أي موبايل.</p>'+
+    '<textarea class="search" id="expt" style="height:150px;direction:ltr;text-align:left" readonly>'+esc(payload)+'</textarea>'+
+    '<div class="row" style="gap:8px"><button class="btn primary grow" data-act="copyexp">نسخ</button>'+
+    '<button class="btn ghost grow" data-act="close">قفل</button></div>');
+}
+function importSheet(){
+  openSheet('<h3>استرجع تقدّمك</h3><p class="muted">الصق النص اللي نسخته قبل كده.</p>'+
+    '<textarea class="search" id="impt" style="height:150px;direction:ltr;text-align:left"></textarea>'+
+    '<div class="row" style="gap:8px"><button class="btn primary grow" data-act="doimport">استرجع</button>'+
+    '<button class="btn ghost grow" data-act="close">قفل</button></div>');
+}
+function parseHash(){
+  var h = (location.hash||'#/home').replace(/^#/,''), qs='';
+  var qi = h.indexOf('?'); if(qi>=0){ qs = h.slice(qi+1); h = h.slice(0,qi); }
+  var parts = h.split('/').filter(Boolean), params = {};
+  qs.split('&').forEach(function(kv){ if(!kv) return; var a = kv.split('='); params[a[0]] = decodeURIComponent(a[1]||''); });
+  return {view: parts[0]||'home', arg: parts[1]||'', params: params};
+}
+function render(keepScroll){
+  var y = keepScroll? window.scrollY : 0;
+  var r = parseHash(), html;
+  if(r.view==='learn') html = viewLearn();
+  else if(r.view==='section') html = viewSection(r.arg);
+  else if(r.view==='lesson'){ html = viewLesson(r.arg); if(LMAP[r.arg] && state.last!==r.arg){ state.last=r.arg; save(); } }
+  else if(r.view==='glossary') html = viewGlossary(r.params.q||'');
+  else if(r.view==='phrases') html = viewPhrases(r.arg);
+  else if(r.view==='progress') html = viewProgress();
+  else if(r.view==='news'){
+    html = viewNews();
+    var ld = latestNewsDate();
+    if(ld && state.newsSeen !== ld){ state.newsSeen = ld; save(); }
+  }
+  else if(r.view==='search') html = viewSearch(r.params.q||'');
+  else html = viewHome();
+  document.getElementById('app').innerHTML = html;
+  if(r.view==='search'){ var el = document.getElementById('sq'); if(el && !r.params.q) el.focus(); }
+  window.scrollTo(0, y);
+}
+window.addEventListener('hashchange', function(){ render(); });
+var gq = '', sq = '';
+function refilterGlossary(){
+  var nq = norm(gq), box = document.getElementById('glist'); if(!box) return;
+  var rows = DATA.glossary.filter(function(g){ return !nq || norm(g.en+' '+g.ar+' '+g.def+' '+g.say).indexOf(nq)>=0; });
+  document.getElementById('gcount').textContent = rows.length + ' مصطلح';
+  box.innerHTML = rows.length? rows.map(function(g){
+    return '<div class="term"><div class="row between" style="align-items:flex-start;gap:8px">'+
+      '<div class="grow"><span class="en">'+esc(g.en)+'</span> <span class="ar">'+esc(g.ar)+'</span>'+
+      (g.say?'<div class="say">تنطق: '+esc(g.say)+'</div>':'')+'<div class="dfn">'+esc(g.def)+'</div></div>'+
+      '<button class="speak" data-act="say" data-txt="'+esc(g.en)+'">🔊</button></div></div>';
+  }).join('') : '<div class="empty">مفيش حاجة بالاسم ده. جرّب كلمة تانية.</div>';
+}
+document.addEventListener('input', function(e){
+  if(e.target.id==='gq'){ gq = e.target.value; refilterGlossary(); }
+  else if(e.target.id==='sq'){ sq = e.target.value; var box = document.getElementById('sres'); if(box){ box.innerHTML = searchHtml(sq); } }
+  else if(e.target.id==='upurl'){ state.up = e.target.value.trim(); save(); }
+});
+document.addEventListener('click', function(e){
+  var t = e.target.closest('[data-act]');
+  if(!t){ if(e.target.id==='sheet') closeSheet(); return; }
+  var act = t.getAttribute('data-act');
+  if(act==='back'){ if(history.length>1) history.back(); else go('#/home'); }
+  else if(act==='settings') settingsSheet();
+  else if(act==='search'){ go('#/search'); setTimeout(function(){ var s=document.getElementById('sq'); if(s) s.focus(); },60); }
+  else if(act==='close') closeSheet();
+  else if(act==='theme'){ state.theme = state.theme==='light'?'dark':'light'; save(); applyPrefs(); t.classList.toggle('on'); }
+  else if(act==='fs'){ var d = +t.getAttribute('data-d'); state.fs = Math.min(24, Math.max(14, state.fs + d)); save(); applyPrefs(); settingsSheet(); }
+  else if(act==='toggle'){ var id = t.getAttribute('data-id'); if(state.done[id]) delete state.done[id]; else state.done[id]=true; save(); render(true); }
+  else if(act==='quiz'){ state.quiz[t.getAttribute('data-key')] = +t.getAttribute('data-opt'); save(); render(true); }
+  else if(act==='copy'){ var pre = t.parentNode.querySelector('code'); if(pre) copyText(pre.textContent, t); }
+  else if(act==='say'){ say(t.getAttribute('data-txt')); }
+  else if(act==='pgroup'){ go('#/phrases/'+t.getAttribute('data-id')); }
+  else if(act==='refreshnews'){ fetchNews(false); }
+  else if(act==='update'){ closeSheet(); checkUpdate(); }
+  else if(act==='importpack'){ importPackFile(); }
+  else if(act==='export'){ exportSheet(); }
+  else if(act==='copyexp'){ var ta = document.getElementById('expt'); if(ta) copyText(ta.value, t); }
+  else if(act==='import'){ importSheet(); }
+  else if(act==='doimport'){
+    var v = document.getElementById('impt').value;
+    try{ var o = JSON.parse(v); state.done = o.done||{}; state.quiz = o.quiz||{}; state.last = o.last||null; save(); closeSheet(); render(); toast('اتسترجع تقدّمك'); }
+    catch(err){ toast('النص مش صالح'); }
+  }
+  else if(act==='reset'){
+    openSheet('<h3>مسح كل التقدّم؟</h3><p class="muted">هتمسح علامات الدروس وإجابات الأسئلة. المحتوى نفسه مش هيتأثر.</p>'+
+      '<div class="row" style="gap:8px"><button class="btn primary grow" data-act="doreset">امسح</button>'+
+      '<button class="btn ghost grow" data-act="close">إلغاء</button></div>');
+  }
+  else if(act==='doreset'){ state.done={}; state.quiz={}; state.last=null; save(); closeSheet(); render(); toast('اتمسح التقدّم'); }
+});
+function searchHtml(q){
+  q = q||'';
+  if(!q) return '<div class="empty">اكتب أي كلمة: LINQ، index، async، standup…</div>';
+  var nq = norm(q), res = [];
+  LESSONS.forEach(function(l){
+    var txt = l.t+' '+l.te+' '+(l.key||[]).join(' ');
+    l.blocks.forEach(function(b){
+      if(typeof b.x==='string') txt += ' '+b.x;
+      if(Array.isArray(b.x)) txt += ' '+b.x.join(' ');
+      if(b.head) txt += ' '+b.head.join(' ');
+      if(b.rows) b.rows.forEach(function(r){ txt += ' '+r.join(' '); });
+    });
+    if(norm(txt).indexOf(nq)>=0) res.push({href:'#/lesson/'+l.id, badge:l.sec.title, title:l.t, sub:l.te});
+  });
+  DATA.glossary.forEach(function(g){
+    if(norm(g.en+' '+g.ar+' '+g.def+' '+g.say).indexOf(nq)>=0)
+      res.push({href:'#/glossary?q='+encodeURIComponent(g.en), badge:'قاموس', title:g.en+'، '+g.ar, sub:g.def});
+  });
+  DATA.phrases.forEach(function(p){
+    if(norm(p.en+' '+p.ar+' '+p.say).indexOf(nq)>=0)
+      res.push({href:'#/phrases', badge:'إنجليزي الشغل', title:p.en, sub:p.ar});
+  });
+  var out = '<div class="muted" style="margin-bottom:10px">'+res.length+' نتيجة</div>';
+  if(!res.length) out += '<div class="empty">مفيش نتايج. جرّب كلمة أقصر.</div>';
+  res.slice(0,60).forEach(function(r){
+    out += '<a class="item" href="'+r.href+'"><div class="t"><b>'+esc(r.title)+'</b><span>'+esc(r.sub||'')+'</span></div>'+
+      '<span class="badge">'+esc(r.badge)+'</span></a>';
+  });
+  return out;
+}
+window.addEventListener('online', function(){ toast('النت رجع'); fetchNews(true); });
+applyPrefs();
+render();
+if(navigator.onLine){
+  var last = state.newsCache && state.newsCache.at ? state.newsCache.at : 0;
+  if(Date.now() - last > 6*3600*1000) setTimeout(function(){ fetchNews(true); }, 1500);
+}
+try{ autoCheckUpdate(); }catch(e){}
+
+})();
+</script>
+</body>
+</html>
