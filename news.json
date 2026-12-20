@@ -4,10 +4,10 @@
   "note": "فيد أخبار التطبيق. كل عنصر لازم يكون حقيقي بتاريخ ومصدر. لو مفيش جديد، سيب items زي ما هي أو فضّيها — ما تخترعش أخبار.",
   "items": [
     {
-      "t": "Flutter 3.50 و Dart 3.14 نزلوا على القناة المستقرة",
-      "d": "2026-11-11",
-      "u": "https://flutter.dev/blog/whats-new-in-flutter-3-50",
-      "s": "الربط الأصلي المباشر (direct native interop) بقى مستقر، مع تحسينات في الأدوات. Dart 3.14 من غير صيغة جديدة، والتركيز على الترقية التلقائية وتحسين أدوات التحليل.",
+      "t": "Introducing the Flutter RFC Process: Open Architectural Design on GitHub",
+      "d": "2026-12-17",
+      "u": "https://flutter.dev/blog/introducing-the-flutter-rfc-process",
+      "s": "تصميمات Flutter المعمارية بقت بتعيش على جيت هَب في مستودع flutter/rfc، بعملية RFC واضحة: النقاش والمراجعة والتغيير بيبقوا موثقين ومفتوحين.",
       "tag": "Flutter"
     },
     {
@@ -23,6 +23,13 @@
       "u": "https://devblogs.microsoft.com/dotnet/dotnet-and-dotnet-framework-december-2026-servicing-updates/",
       "s": "تحديثات ديسمبر 2026 الأمنية والإصلاحية، والمقال بيأكد إن .NET 8 و .NET 9 خلص دعمهم في 10 نوفمبر 2026.",
       "tag": ".NET"
+    },
+    {
+      "t": "Flutter 3.50 و Dart 3.14 نزلوا على القناة المستقرة",
+      "d": "2026-11-11",
+      "u": "https://flutter.dev/blog/whats-new-in-flutter-3-50",
+      "s": "الربط الأصلي المباشر (direct native interop) بقى مستقر، مع تحسينات في الأدوات. Dart 3.14 من غير صيغة جديدة، والتركيز على الترقية التلقائية وتحسين أدوات التحليل.",
+      "tag": "Flutter"
     },
     {
       "t": "Announcing .NET 11",
