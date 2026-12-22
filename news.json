@@ -1,42 +1,56 @@
 {
-  "version": 1,
-  "updated": "2026-12-20",
-  "note": "فيد أخبار التطبيق. كل عنصر لازم يكون حقيقي بتاريخ ومصدر. لو مفيش جديد، سيب items زي ما هي أو فضّيها — ما تخترعش أخبار.",
-  "items": [
-    {
-      "t": "Introducing the Flutter RFC Process: Open Architectural Design on GitHub",
-      "d": "2026-12-17",
-      "u": "https://flutter.dev/blog/introducing-the-flutter-rfc-process",
-      "s": "تصميمات Flutter المعمارية بقت بتعيش على جيت هَب في مستودع flutter/rfc، بعملية RFC واضحة: النقاش والمراجعة والتغيير بيبقوا موثقين ومفتوحين.",
-      "tag": "Flutter"
-    },
-    {
-      "t": "Flutter 3.50.3 — تحديث إصلاحات مع Dart 3.14.3",
-      "d": "2026-12-10",
-      "u": "https://github.com/flutter/flutter/blob/3.50.3/CHANGELOG.md",
-      "s": "إصدار إصلاحات على القناة المستقرة: تحديث Dart لـ 3.14.3 وإصلاحات في الـ framework والوصول (VoiceOver على iOS). ده الإصدار اللي الدروس مكتوبة عليه.",
-      "tag": "إصدار"
-    },
-    {
-      "t": ".NET and .NET Framework December 2026 servicing updates",
-      "d": "2026-12-08",
-      "u": "https://devblogs.microsoft.com/dotnet/dotnet-and-dotnet-framework-december-2026-servicing-updates/",
-      "s": "تحديثات ديسمبر 2026 الأمنية والإصلاحية، والمقال بيأكد إن .NET 8 و .NET 9 خلص دعمهم في 10 نوفمبر 2026.",
-      "tag": ".NET"
-    },
-    {
-      "t": "Flutter 3.50 و Dart 3.14 نزلوا على القناة المستقرة",
-      "d": "2026-11-11",
-      "u": "https://flutter.dev/blog/whats-new-in-flutter-3-50",
-      "s": "الربط الأصلي المباشر (direct native interop) بقى مستقر، مع تحسينات في الأدوات. Dart 3.14 من غير صيغة جديدة، والتركيز على الترقية التلقائية وتحسين أدوات التحليل.",
-      "tag": "Flutter"
-    },
-    {
-      "t": "Announcing .NET 11",
-      "d": "2026-11-10",
-      "u": "https://devblogs.microsoft.com/dotnet/announcing-dotnet-11/",
-      "s": "إصدار .NET 11 مع C# 15 وتحسينات في الأدوات والـ runtime. إصدار STS بدعم لسنتين.",
-      "tag": "إصدار"
-    }
-  ]
+ "version": 2,
+ "updated": "2026-12-22",
+ "note": "فيد أخبار التطبيق. كل عنصر لازم يكون حقيقي بتاريخ ومصدر. لو مفيش جديد، سيب items زي ما هي أو فضّيها — ما تخترعش أخبار.",
+ "items": [
+  {
+   "t": "QR scanning, photo effects, and live filters in CameraView v9",
+   "d": "2026-12-21",
+   "u": "https://devblogs.microsoft.com/dotnet/whats-new-in-cameraview-v9/",
+   "s": "النسخة 9 من CommunityToolkit.Maui.Camera بقت بتدّيك تلات نقاط تخصيص: قراءة فريمات الكاميرا أثناء الجلسة (Scenario) لقراءة الباركود والـ QR، وتأثير على الصورة بعد التصوير (PhotoEffect) زي التصغير أو العلامة المائية، وتأثير على المعاينة الحية (PreviewEffect). محتاجة Microsoft.Maui.Controls 11.0.10 أو أحدث.",
+   "tag": ".NET"
+  },
+  {
+   "t": "Introducing the Flutter RFC Process: Open Architectural Design on GitHub",
+   "d": "2026-12-17",
+   "u": "https://flutter.dev/blog/introducing-the-flutter-rfc-process",
+   "s": "تصميمات Flutter المعمارية بقت بتعيش على جيت هَب في مستودع flutter/rfc، بعملية RFC واضحة: النقاش والمراجعة والتغيير بيبقوا موثقين ومفتوحين.",
+   "tag": "Flutter"
+  },
+  {
+   "t": "What’s new for AI in .NET 11",
+   "d": "2026-12-17",
+   "u": "https://devblogs.microsoft.com/dotnet/whats-new-for-ai-dotnet-11/",
+   "s": "اللي اتغير في Microsoft.Extensions.AI مع .NET 11: من IChatClient و IEmbeddingGenerator لأنواع بتدعم شغل متعدد الخطوات، مع تركيز على هندسة السياق والحلقات (context/loop engineering) واستدعاء الأدوات.",
+   "tag": "AI"
+  },
+  {
+   "t": "Flutter 3.50.3 — تحديث إصلاحات مع Dart 3.14.3",
+   "d": "2026-12-10",
+   "u": "https://github.com/flutter/flutter/blob/3.50.3/CHANGELOG.md",
+   "s": "إصدار إصلاحات على القناة المستقرة: تحديث Dart لـ 3.14.3 وإصلاحات في الـ framework والوصول (VoiceOver على iOS). ده الإصدار اللي الدروس مكتوبة عليه.",
+   "tag": "إصدار"
+  },
+  {
+   "t": ".NET and .NET Framework December 2026 servicing updates",
+   "d": "2026-12-08",
+   "u": "https://devblogs.microsoft.com/dotnet/dotnet-and-dotnet-framework-december-2026-servicing-updates/",
+   "s": "تحديثات ديسمبر 2026 الأمنية والإصلاحية، والمقال بيأكد إن .NET 8 و .NET 9 خلص دعمهم في 10 نوفمبر 2026.",
+   "tag": ".NET"
+  },
+  {
+   "t": "Flutter 3.50 و Dart 3.14 نزلوا على القناة المستقرة",
+   "d": "2026-11-11",
+   "u": "https://flutter.dev/blog/whats-new-in-flutter-3-50",
+   "s": "الربط الأصلي المباشر (direct native interop) بقى مستقر، مع تحسينات في الأدوات. Dart 3.14 من غير صيغة جديدة، والتركيز على الترقية التلقائية وتحسين أدوات التحليل.",
+   "tag": "Flutter"
+  },
+  {
+   "t": "Announcing .NET 11",
+   "d": "2026-11-10",
+   "u": "https://devblogs.microsoft.com/dotnet/announcing-dotnet-11/",
+   "s": "إصدار .NET 11 مع C# 15 وتحسينات في الأدوات والـ runtime. إصدار STS بدعم لسنتين.",
+   "tag": "إصدار"
+  }
+ ]
 }
